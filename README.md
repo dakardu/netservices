@@ -1,6 +1,7 @@
-# 🚀 3-Tier Architecture Evolution: On-Prem → AWS → Containers
+# 🚀 Netservices
 
-Arquitectura de 3 capas lista para producción utilizando NGINX, Apache (x3), MariaDB y Redis completamente contenerizada con Docker.
+Aplicación web multiusuario desarrollada con PHP, MariaDB y Redis,
+completamente contenerizada con Docker.
 
 ---
 
@@ -27,8 +28,8 @@ Client → NGINX → app0/app1/app2 → MariaDB
 ## ⚡ Inicio rápido
 
 ```bash
-git clone https://github.com/dakardu/3tier-container.git
-cd 3tier-container
+git clone https://github.com/dakardu/netservices.git
+cd netservices
 docker compose up -d --build
 ```
 
@@ -85,8 +86,8 @@ http://localhost
 
 ## 🚀 Próximos pasos
 
-- Implementar HTTPS (Let's Encrypt)
-- Añadir healthchecks
-- Pipeline CI/CD (GitHub Actions)
-- Despliegue en cloud (OCI / AWS)
-- Escalado automático
+- Migración a Docker Swarm o Kubernetes
+- Monitorización con Prometheus y Grafana
+- Centralización de logs
+- Healthcheckes avanzados
+- Backups automáticos de MaiaDB
