@@ -91,3 +91,13 @@ http://localhost
 - Centralización de logs
 - Healthcheckes avanzados
 - Backups automáticos de MaiaDB
+
+## Estado
+
+✅ Arquitectura contenerizada preparada para despliegues locales y cloud.
+
+## Autor
+
+Dagoberto Duran
+
+Cloud Engineer | System Administrator | DevOps
