@@ -22,7 +22,7 @@ services:
       - ./db:/docker-entrypoint-initdb.d # Scripts de inicialización (.sql)
   app0:
     <<: *app-common
-    build: ./app
+    image: ghcr.io/dakardu/netservices-app:latest
     container_name: app0
     environment:
       DB_HOST: mysql
@@ -31,7 +31,7 @@ services:
       REDIS_PORT: 6379
   app1:
     <<: *app-common
-    build: ./app
+    image: ghcr.io/dakardu/netservices-app:latest
     container_name: app1
     environment:
       DB_HOST: mysql
@@ -40,7 +40,7 @@ services:
       REDIS_PORT: 6379
   app2:
     <<: *app-common
-    build: ./app
+    image: ghcr.io/dakardu/netservices-app:latest
     container_name: app2
     environment:
       DB_HOST: mysql
@@ -62,4 +62,4 @@ networks:
   app_network:
     driver: bridge
   proxy:
-    external: true
+    name: proxy
