@@ -1,66 +1,66 @@
 name: Build & Publish NetServices
 
 on:
-    push:
-        branches:
-            - main
+  push:
+    branches:
+      - main
 
 permissions:
-    contents: read
-    packages: write
+  contents: read
+  packages: write
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-            - name: Set up Docker Buildx
-              uses: docker/setup-buildx-action@v3
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-            - name: Login GHCR
-              uses: docker/login-action@v3
-              with:
-                  registry: ghcr.io
-                  username: ${{ github.actor }}
-                  password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Login GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Build and Push Multi-Arch Image
-              uses: docker/build-push-action@v6
-              with:
-                  context: ./app
-                  file: ./app/Dockerfile
-                  push: true
-                  tags: ghcr.io/${{ github.repository_owner }}/netservices-app:latest
-                  platforms: linux/amd64,linux/arm64
-                  cache-from: type=gha
-                  cache-to: type=gha,mode=max
+      - name: Build and Push Multi-Arch Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./app
+          file: ./app/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/netservices-app:latest
+          platforms: linux/amd64,linux/arm64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-            - name: Copy files to OCI
-              uses: appleboy/scp-action@v0.1.7
-              with:
-                  host: ${{ secrets.OCI_HOST }}
-                  username: ${{ secrets.OCI_USER }}
-                  key: ${{ secrets.OCI_SSH_KEY }}
-                  source: "docker-compose.yml,.env"
-                  target: "/opt/netservices"
+      - name: Copy files to OCI
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: ${{ secrets.OCI_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          source: "docker-compose.yml,.env,db"
+          target: "/opt/netservices"
 
-            - name: Deploy
-              uses: appleboy/ssh-action@v1.2.0
-              with:
-                  host: ${{ secrets.OCI_HOST }}
-                  username: ${{ secrets.OCI_USER }}
-                  key: ${{ secrets.OCI_SSH_KEY }}
-                  script: |
-                      cd /opt/netservices
+      - name: Deploy
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.OCI_HOST }}
+          username: ${{ secrets.OCI_USER }}
+          key: ${{ secrets.OCI_SSH_KEY }}
+          script: |
+            cd /opt/netservices
 
-                      echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io \
-                      -u ${{ github.actor }} \
-                      --password-stdin
+            echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io \
+            -u ${{ github.actor }} \
+            --password-stdin
 
-                      printf '%s' "${{ secrets.ENV_FILE }}" > .env
+            printf '%s' "${{ secrets.ENV_FILE }}" > .env
 
-                        docker compose pull
-                        docker compose up -d
+              docker compose pull
+              docker compose up -d
