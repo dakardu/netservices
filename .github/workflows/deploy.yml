@@ -58,5 +58,7 @@ jobs:
                       -u ${{ github.actor }} \
                       --password-stdin
 
-                      docker compose pull
-                      docker compose up -d
+                      printf '%s' "${{ secrets.ENV_FILE }}" > .env
+
+                        docker compose pull
+                        docker compose up -d
